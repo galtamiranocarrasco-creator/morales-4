@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Portal de Oportunidades</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Encabezado superior con saludo "▷ Hola H" y navegación entre pantallas -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="greeting-badge" aria-label="Saludo de usuario">&#9655; Hola H</span>
+        <div>
+          <h1 class="brand-title">Conecta Empleo</h1>
+          <p class="brand-subtitle">Plataforma de búsqueda y orientación laboral</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación entre pantallas">
+        <button type="button" class="nav-btn is-active" data-screen="screen-explorar">
+          1. Explorar y Filtros
+        </button>
+        <button type="button" class="nav-btn" data-screen="screen-registro">
+          2. Registro
+        </button>
+        <button type="button" class="nav-btn" data-screen="screen-confirmacion">
+          3. Confirmación
+        </button>
+        <button type="button" class="nav-btn nav-help" id="btn-toggle-ayuda" aria-expanded="false" aria-controls="panel-ayuda">
+          Ayuda
+        </button>
+      </nav>
+    </div>
+
+    <!-- Barra de estado visible (Heurística 1: Visibilidad del estado del sistema) -->
+    <div class="status-bar" role="status" aria-live="polite">
+      <span id="estado-sesion">Modo: <strong>Invitado</strong></span>
+      <span id="estado-pantalla">Pantalla activa: <strong>Explorar y Filtros</strong></span>
+      <span id="estado-resultados">Resultados visibles: <strong>2</strong></span>
+    </div>
+  </header>
+
+  <!-- Panel de ayuda desplegable bajo demanda (Revelación progresiva + Heurística 10) -->
+  <aside id="panel-ayuda" class="help-drawer" hidden aria-label="Guía rápida de uso">
+    <div class="help-content">
+      <h2>Guía rápida de Conecta Empleo</h2>
+      <p>
+        Puedes explorar ofertas sin registrarte en <strong>Modo Invitado</strong>, filtrar por carrera, experiencia, horario y modalidad, ver detalles y simular una postulación. Las funciones asistidas son <strong>simulaciones interactivas</strong> con datos ficticios y siempre requieren tu confirmación.
+      </p>
+      <button type="button" class="btn-secondary" id="btn-cerrar-ayuda">Cerrar ayuda</button>
+    </div>
+  </aside>
+
+  <main id="contenido-principal" class="main-container" tabindex="-1">
+    <!-- =========================================================
+         PANTALLA 1: BÚSQUEDA, FILTROS Y RESULTADOS (BOCETO PRINCIPAL)
+         ========================================================= -->
+    <section id="screen-explorar" class="screen is-active" aria-labelledby="titulo-explorar">
+      <div class="screen-top-row">
+        <h2 id="titulo-explorar" class="screen-heading">Búsqueda y Ofertas Disponibles</h2>
+        <div class="quick-actions">
+          <button type="button" class="btn-secondary" id="btn-limpiar-filtros">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- SECCIÓN 1 (Izquierda en escritorio): Panel de Filtros según boceto -->
+        <aside class="filter-panel" aria-label="Panel de búsqueda y filtros">
+          <form id="form-filtros">
+            <fieldset class="filter-group">
+              <legend class="filter-legend">Sección:</legend>
+              <label class="radio-option">
+                <input type="radio" name="tipoUsuario" value="Invitado" checked />
+                <span>Invitado</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="tipoUsuario" value="Participantes" />
+                <span>Participantes</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="tipoUsuario" value="Profesionales" />
+                <span>Profesionales</span>
+              </label>
+            </fieldset>
+
+            <div class="field-row">
+              <label for="filtro-carrera">Carrera:</label>
+              <select id="filtro-carrera" name="carrera">
+                <option value="todas">Todas las carreras</option>
+                <option value="Administración">Administración</option>
+                <option value="Ingeniería y Sistemas">Ingeniería y Sistemas</option>
+                <option value="Atención y Servicios">Atención y Servicios</option>
+                <option value="Logística y Operaciones">Logística y Operaciones</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="filtro-experiencia">Tiempo / Experiencia:</label>
+              <select id="filtro-experiencia" name="experiencia">
+                <option value="todas">Cualquier experiencia</option>
+                <option value="Sin experiencia / Inicial">Sin experiencia / Inicial</option>
+                <option value="1 a 2 años">1 a 2 años</option>
+                <option value="3+ años">3+ años</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="filtro-horario">Horario:</label>
+              <select id="filtro-horario" name="horario">
+                <option value="todos">Todos los horarios</option>
+                <option value="Tiempo completo">Tiempo completo</option>
+                <option value="Medio tiempo">Medio tiempo</option>
+                <option value="Turnos rotativos">Turnos rotativos</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="filtro-modalidad">Modalidad:</label>
+              <select id="filtro-modalidad" name="modalidad">
+                <option value="todas">Todas las modalidades</option>
+                <option value="Presencial">Presencial</option>
+                <option value="Híbrido">Híbrido</option>
+                <option value="Remoto">Remoto</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-accent btn-full" id="btn-filtrar">Filtrar</button>
+          </form>
+        </aside>
+
+        <!-- SECCIÓN 2 (Derecha en escritorio): Resultados de trabajos -->
+        <div class="results-column">
+          <div id="mensaje-filtros" class="info-banner" role="status" aria-live="polite">
+            Mostrando ofertas ficticias de demostración. Selecciona <strong>Ver</strong> para revisar detalles antes de postular.
+          </div>
+
+          <div id="lista-trabajos" class="jobs-list" aria-label="Lista de ofertas laborales">
+            <!-- Renderizado dinámicamente desde script.js -->
+          </div>
+
+          <!-- Asistente / Sugerencia Simulada por Segmento (Human-AI Interaction) -->
+          <section class="ai-box" aria-labelledby="titulo-ai-segmento">
+            <div class="ai-header">
+              <h3 id="titulo-ai-segmento">Apoyo Inteligente (Simulación interactiva)</h3>
+              <span class="sim-tag">Simulación — sin IA externa</span>
+            </div>
+            <p id="ai-justificacion" class="ai-text"></p>
+            <div id="ai-recomendacion-box" class="ai-rec-card">
+              <p id="ai-sugerencia-texto" class="ai-rec-title"></p>
+              <label for="ai-modificar-input" class="ai-label">Ajustar criterio o preferencia:</label>
+              <div class="ai-modify-row">
+                <input
+                  type="text"
+                  id="ai-modificar-input"
+                  placeholder="Ej. turno mañana, remoto o habilidad Excel"
+                />
+                <button type="button" class="btn-secondary" id="btn-ai-modificar">Modificar</button>
+              </div>
+              <div class="ai-actions">
+                <button type="button" class="btn-accent" id="btn-ai-aceptar">Aceptar sugerencia</button>
+                <button type="button" class="btn-secondary" id="btn-ai-rechazar">Rechazar</button>
+              </div>
+              <p id="ai-estado-control" class="ai-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 4 (Parte inferior según boceto): Modo Invitado y Registrar -->
+      <footer class="bottom-access-bar" aria-label="Acceso como Invitado o Registro">
+        <div class="access-buttons">
+          <button type="button" class="btn-secondary" id="btn-modo-invitado">Invitado</button>
+          <button type="button" class="btn-accent" id="btn-ir-registro">Registrar</button>
+        </div>
+        <p class="access-note">
+          En <strong>Modo Invitado</strong> puedes explorar ofertas, filtrar y ver detalles sin datos personales. Para postular, debes registrarte.
+        </p>
+      </footer>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: REGISTRO DE USUARIO (BOCETO INFERIOR IZQUIERDO)
+         ========================================================= -->
+    <section id="screen-registro" class="screen" aria-labelledby="titulo-registro">
+      <div class="screen-top-row">
+        <h2 id="titulo-registro" class="screen-heading">Registro de Usuario</h2>
+        <button type="button" class="btn-secondary" data-back="screen-explorar">Regresar a filtros</button>
+      </div>
+
+      <div class="card-panel narrow-panel">
+        <p class="sim-notice">
+          <strong>Demostración sin backend:</strong> No se envían ni almacenan datos personales reales en servidores. Usa datos ficticios de prueba (en un sistema real se requerirían datos verificados bajo política de privacidad).
+        </p>
+
+        <form id="form-registro" novalidate>
+          <div class="field-row">
+            <label for="reg-nombre">Nombre *</label>
+            <input type="text" id="reg-nombre" name="nombre" autocomplete="name" placeholder="Ej. Camila Rojas" required />
+            <small class="field-error" id="err-nombre" role="alert"></small>
+          </div>
+
+          <div class="field-row">
+            <label for="reg-correo">Correo *</label>
+            <input type="email" id="reg-correo" name="correo" autocomplete="email" placeholder="Ej. camila.demo@correo.com" required />
+            <small class="field-error" id="err-correo" role="alert"></small>
+          </div>
+
+          <div class="field-row">
+            <label for="reg-numero">Número *</label>
+            <input type="tel" id="reg-numero" name="numero" autocomplete="tel" placeholder="Ej. 987654321" required />
+            <small class="field-error" id="err-numero" role="alert"></small>
+          </div>
+
+          <div class="field-row">
+            <label for="reg-dni">DNI *</label>
+            <input type="text" id="reg-dni" name="dni" inputmode="numeric" maxlength="8" placeholder="Ej. 74125896" required />
+            <small class="field-error" id="err-dni" role="alert"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-accent" id="btn-crear-registro">Crear</button>
+            <button type="button" class="btn-secondary" data-back="screen-explorar">Cancelar</button>
+          </div>
+        </form>
+
+        <div id="registro-confirmacion" class="confirmation-box" hidden role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: DETALLES Y CONFIRMACIÓN (BOCETO INFERIOR DERECHO)
+         ========================================================= -->
+    <section id="screen-confirmacion" class="screen" aria-labelledby="titulo-confirmacion">
+      <div class="screen-top-row">
+        <h2 id="titulo-confirmacion" class="screen-heading">Confirmación</h2>
+        <button type="button" class="btn-secondary" data-back="screen-explorar">Regresar a resultados</button>
+      </div>
+
+      <div class="card-panel narrow-panel" id="detalle-oferta-contenedor">
+        <!-- Renderizado dinámicamente desde script.js -->
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
